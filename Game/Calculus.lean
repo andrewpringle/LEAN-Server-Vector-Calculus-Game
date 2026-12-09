@@ -10,6 +10,7 @@ import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.FunProp
+import Mathlib.Tactic.Eqns
 
 /-! Coordinate calculus for the game. Derivatives are Mathlib derivatives, and all
 integrals are Bochner interval integrals. `Vec` retains the original game's
@@ -67,7 +68,17 @@ def surfaceFlux (F : Field) (s : ℝ → ℝ → Vec) (a b c d : ℝ) : ℝ :=
   ∫ u in a..b, ∫ v in c..d, dot (F (s u v)) (surfaceNormal s u v)
 
 def circle (t : ℝ) : Vec := ![Real.cos t, Real.sin t, 0]
+
+/-- Function-level unfolding also works when the curve is passed without a parameter. -/
+theorem circle_as_function : circle = fun t => ![Real.cos t, Real.sin t, 0] := rfl
+
+attribute [eqns circle_as_function] circle
 def helix (t : ℝ) : Vec := ![Real.cos t, Real.sin t, t]
+
+/-- Function-level unfolding also works when the curve is passed without a parameter. -/
+theorem helix_as_function : helix = fun t => ![Real.cos t, Real.sin t, t] := rfl
+
+attribute [eqns helix_as_function] helix
 def patch (u v : ℝ) : Vec := ![u, v, 0]
 def liftedPatch (u v : ℝ) : Vec := ![u, v, u * (1-u) * v * (1-v)]
 def rotation (p : Vec) : Vec := ![-p 1 / 2, p 0 / 2, 0]

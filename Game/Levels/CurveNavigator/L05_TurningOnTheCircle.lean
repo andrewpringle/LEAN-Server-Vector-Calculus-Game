@@ -10,7 +10,7 @@ World "CurveNavigator"
 Level 5
 Title "Turning on the circle"
 
-Introduction "Objective: Compute a unit tangent and curvature at a circle point.\n\nMathematical prerequisites: Vector algebra; single-variable differentiation and integration. Earlier levels of Curve Navigator.\n\nOn a regular curve, divide velocity by speed to obtain a unit tangent. Curvature is |v×a|/|v|³. At parameter zero on the unit circle, velocity is (0,1,0), acceleration is (-1,0,0), and speed is 1. Name these ingredients, then substitute them into the two geometric formulas.\n\nExercise: prove the statement below."
+Introduction "Objective: Compute a unit tangent and curvature at a circle point.\n\nMathematical prerequisites: Vector algebra; single-variable differentiation and integration. Earlier levels of Curve Navigator.\n\nOn a regular curve, divide velocity by speed to obtain a unit tangent. Curvature is |v×a|/|v|³. At parameter zero on the unit circle, velocity is (0,1,0), acceleration is (-1,0,0), and speed is 1. Name these ingredients, then substitute them into the two geometric formulas. The curve name can appear without a parameter inside unitTangent or curvature. Use `rw [circle]` to expand that whole curve to `fun t => ![Real.cos t, Real.sin t, 0]`; then compute the derivatives as before.\n\nExercise: prove the statement below."
 
 /-- The scalar function t ↦ -t has derivative -1 at every real point.
 
@@ -30,7 +30,7 @@ NewTheorem deriv_neg
 DefinitionDoc Real.cos as "cos" in "Calculus notation"
 /-- The real sine function, with angles in radians. -/
 DefinitionDoc Real.sin as "sin" in "Calculus notation"
-/-- The unit circle parametrization t ↦ (cos t, sin t, 0). Increasing t gives counterclockwise motion. -/
+/-- The unit circle parametrization t ↦ (cos t, sin t, 0). Increasing t gives counterclockwise motion. Use rw [circle] to expand the curve even when it is passed without a parameter to another function. -/
 DefinitionDoc VectorCalculus.circle as "circle" in "Calculus notation"
 /-- For a regular curve, curvature is the length of velocity cross acceleration divided by speed cubed. -/
 DefinitionDoc VectorCalculus.curvature as "curvature" in "Calculus notation"

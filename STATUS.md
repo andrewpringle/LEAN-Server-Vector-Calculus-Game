@@ -1,3 +1,13 @@
+## Curve rewriting fix (issue #2) — 2026-12-09
+
+The reported `rw [circle]` failure was reproduced on the main Lean Game Server in Curve Navigator level 5. Lean's default equation for a definition written as `circle t := ...` rewrites an applied curve, but does not expand the bare function passed to `unitTangent` or `curvature`. The same problem affected `helix`.
+
+Both definitions now have proved function-level equations registered with Mathlib's `eqns` attribute. The parametrizations and all 96 exercise statements and instructor solutions are unchanged. No dependencies or tactic unlocks changed. The two affected levels and their inventory descriptions explain how to use the rewrites. These changes are preserved by the existing curriculum generator.
+
+`Test.PlayerMode` now starts each affected level with `rw [circle]` or `rw [helix]` and completes the original goal through the actual strict player runner. The tests use the player-accessible ingredients rather than an instructor answer theorem. This checks both the reported interaction and compatibility with a complete solution.
+
+The curriculum, all 189 displayed help-example comparisons, and release-packaging fixture passed locally. A focused Lean 4.36.0 experiment verified the function-level `eqns` mechanism for both applied and unapplied functions. The repository's release workflow additionally requires the full Lean build, all six Lean test modules (including these regressions and all 96 intended player proofs), and the same structural and packaging checks before producing the import archive. Hosted verification is performed after importing that successful archive; local diagnostic logs are in the ignored `.lake/validation/issue2-*` files.
+
 ## Worked inventory examples — 2026-11-24
 
 The inventory help now includes an independent worked Lean example for each of the 175 registered theorems (79 reusable tools and 96 completed-level results) and all 14 visible tactics. Completed-level examples demonstrate later reuse in a different goal; the current-statement guard still rejects applying a theorem to its own exercise. The hidden `in` tile is integral notation, not an additional tactic.
